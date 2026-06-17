@@ -28,6 +28,30 @@ Orchestration: LangChain
 
 LLM Engine: Ollama (Local Llama 3 / Mistral) or Gemini API (Free tier)
 
+🧠 Architectural Decisions (Why PostgreSQL?)
+
+A critical part of engineering is choosing the right tool for the job. Here is the technical breakdown of why PostgreSQL was chosen for SkyFlow over other popular alternatives like MySQL or MongoDB:
+
+1. Why Not MySQL?
+
+While MySQL is a fantastic relational database, PostgreSQL is uniquely suited for the requirements of an airline system:
+
+The Cloud Ecosystem (Supabase): To deploy this project globally for free, we leverage Supabase, which runs exclusively on PostgreSQL. Using Postgres locally ensures a seamless migration to production without database compatibility issues.
+
+Geospatial Processing (PostGIS): Tracking flights live requires calculating routes and distances over the Earth’s curve. PostgreSQL's legendary PostGIS engine is the industry gold standard for geospatial mapping math, far outclassing MySQL's basic spatial tools.
+
+Row-Level Locking Concurrency: To guarantee that multiple users booking at the exact same millisecond never result in a double-booked seat, we use explicit, pessimistic row-level locking (SELECT ... FOR UPDATE). PostgreSQL handles high-concurrency transaction isolation with enterprise-grade stability.
+
+2. Why Not MongoDB (NoSQL)?
+
+MongoDB's unstructured "document-style" approach is highly flexible but dangerous for mission-critical transactional apps:
+
+The Double-Booking Nightmare: MongoDB prioritizes write speed over relational checks. In an airline, seat reservation and user booking must check existing inventory states instantly. Without strict relational foreign keys and transaction locking, MongoDB could easily write duplicate seat allocations under high traffic.
+
+Strict ACID Compliance: Financial checkout (Stripe) and inventory reduction must be an All-or-Nothing transaction. If any part of the checkout process crashes halfway through, PostgreSQL rolls back the entire sequence automatically to protect customer funds.
+
+Data Normalization & Duplication: If we nest flight details inside user documents (as is common in NoSQL), changing a flight route's scheduled departure time due to weather would require updating thousands of individual documents. In PostgreSQL, we modify one single row in our normalized tables, and the change instantly cascading-propagates throughout the system.
+
 🗄️ Relational Database Schema (PostgreSQL)
 
 Our PostgreSQL instance holds 10 core tables organized into three logical modules:
