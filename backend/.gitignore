@@ -1,33 +1,48 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+# ==========================================
+# SkyFlow Multi-Module Master Exclusions
+# ==========================================
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+
+.env
+.env.local
+
+# Target compilation outputs for Java Backend
+backend/target/
+backend/.mvn/
+backend/HELP.md
+
+# Target compilation outputs for React Frontend
+frontend/node_modules/
+frontend/build/
+frontend/.pnp/
+frontend/*.log
+
+# Build tools & system wrappers
+.mvn/wrapper/maven-wrapper.jar
+**/.DS_Store
+Thumbs.db
+
+### Spring Tool Suite (STS) ###
+**/.apt_generated
+**/.classpath
+**/.factorypath
+**/.project
+**/.settings
+**/.springBeans
+**/.sts4-cache
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
 ### VS Code ###
 .vscode/
+
+### NetBeans ###
+**/nbproject/private/
+**/nbbuild/
+**/dist/
+**/nbdist/
+**/.nb-gradle/
