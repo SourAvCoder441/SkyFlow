@@ -1,1 +1,11 @@
+com\skyflow\backend\dto\LoginRequest.class
+com\skyflow\backend\exception\GlobalExceptionHandler.class
+com\skyflow\backend\service\AuthService.class
+com\skyflow\backend\dto\ErrorResponse.class
+com\skyflow\backend\service\JwtService.class
+com\skyflow\backend\repository\UserRepository.class
+com\skyflow\backend\controller\AuthController.class
 com\skyflow\backend\BackendApplication.class
+com\skyflow\backend\config\SecurityConfig.class
+com\skyflow\backend\model\User.class
+com\skyflow\backend\dto\AuthResponse.class
